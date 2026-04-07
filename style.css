@@ -1,0 +1,195 @@
+:root {
+    --chroma-1: #00d2ff; /* Biru Neon */
+    --chroma-2: #9d00ff; /* Ungu Neon */
+    --chroma-3: #ff0055; /* Pink Neon */
+    --chroma-4: #ffcc00; /* Kuning Neon */
+    --bg-dark: #050505; /* Hitam Pekat */
+    --text-main: #ffffff; /* Putih */
+    --glass-bright: rgba(255, 255, 255, 0.08); /* Panel Kaca */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 1. Background LIVE Animasi Iridescent/RGB (Sangat Kompleks) */
+.hologram-bg {
+    position: fixed;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    /* Gunakan beberapa radial-gradient yang saling tumpang tindih untuk efek live */
+    background: 
+        radial-gradient(circle at 30% 30%, var(--chroma-1), transparent 50%),
+        radial-gradient(circle at 70% 70%, var(--chroma-2), transparent 50%),
+        radial-gradient(circle at 20% 80%, var(--chroma-3), transparent 50%),
+        radial-gradient(circle at 80% 20%, var(--chroma-4), transparent 50%);
+    z-index: -2;
+    filter: blur(100px) opacity(0.3); /* Blur kuat untuk efek halus */
+    animation: hologramShift 15s ease-in-out infinite alternate;
+}
+
+@keyframes hologramShift {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(5%, 5%) rotate(5deg); }
+}
+
+/* 2. Tata Letak Expert & Typografi */
+.expert-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.main-header { text-align: center; margin-bottom: 50px; }
+
+/* Glitch Title Goki */
+.glitch-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: white;
+    position: relative;
+    background: linear-gradient(90deg, var(--chroma-1), var(--chroma-2), var(--chroma-1));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 15px rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+    animation: titleGradient 4s linear infinite;
+}
+
+@keyframes titleGradient {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+.status-bar {
+    font-family: 'Space Grotesk';
+    color: #a0a0a0;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.active-status { color: var(--chroma-1); text-shadow: 0 0 5px var(--chroma-1); }
+
+/* 3. Panel Kaca Holografik & RGB Border Goki */
+.dynamic-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+}
+
+.expert-panel {
+    background: var(--glass-bright);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 30px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 550px;
+    position: relative;
+    transition: 0.5s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+/* RGB Glowing Border saat Hover (Goki Badas) */
+.rgb-border:hover {
+    transform: translateY(-8px);
+    border: 1px solid transparent;
+    border-image: conic-gradient(from 0deg, var(--chroma-1), var(--chroma-2), var(--chroma-3), var(--chroma-4), var(--chroma-1)) 1;
+    box-shadow: 0 0 40px rgba(0, 210, 255, 0.3);
+}
+
+.panel-label {
+    position: absolute;
+    top: -12px; left: 25px;
+    background: #000;
+    color: var(--chroma-1);
+    font-family: 'Space Grotesk';
+    font-size: 0.85rem;
+    padding: 2px 15px;
+    border: 1px solid var(--chroma-1);
+    border-radius: 15px;
+    letter-spacing: 1px;
+}
+
+/* 4. Shape Badas Keren (Polygon Miring) - Clip-Path & Masking */
+.complex-shape-wrapper {
+    margin-top: 20px;
+    /* Membuat bentuk Polygon (sudut miring keren) */
+    clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+    background: linear-gradient(135deg, var(--chroma-1), var(--chroma-2));
+    padding: 3px;
+    position: relative;
+}
+
+.media-mask {
+    background: var(--bg-dark);
+    padding: 5px;
+    clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+    height: 300px;
+}
+
+.media-mask video {
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+    display: block;
+    object-fit: cover;
+}
+
+/* 5. Foto "300.jfif" & Audio Goki */
+.compact-media { text-align: center; margin: 25px 0; }
+
+.cyber-circle {
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    /* Efek Glow Ring Mewah */
+    box-shadow: 0 0 20px rgba(255,255,255,0.5), 0 0 40px var(--chroma-1);
+    margin-bottom: 15px;
+}
+
+.artist-name { font-family: 'Space Grotesk'; font-size: 1.5rem; color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+.artist-track { color: #a0a0a0; font-size: 0.9rem; }
+
+.custom-audio-wrapper {
+    background: rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 50px;
+    margin: 20px 0;
+}
+
+audio { width: 100%; outline: none; }
+
+/* 6. Cyber Badas Button */
+.badas-btn {
+    padding: 15px 40px;
+    background: rgba(0,0,0,0.5);
+    border: 2px solid var(--chroma-1);
+    color: white;
+    font-family: 'Space Grotesk';
+    cursor: pointer;
+    border-radius: 50px;
+    transition: 0.4s;
+    text-transform: uppercase;
+    width: 100%;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.badas-btn:hover {
+    background: var(--chroma-1);
+    box-shadow: 0 0 30px var(--chroma-1);
+    color: black;
+    transform: scale(1.05);
+}
