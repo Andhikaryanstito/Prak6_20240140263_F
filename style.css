@@ -1,64 +1,56 @@
 :root {
-    --chroma-1: #00d2ff; /* Biru Neon */
-    --chroma-2: #9d00ff; /* Ungu Neon */
-    --chroma-3: #ff0055; /* Pink Neon */
-    --chroma-4: #ffcc00; /* Kuning Neon */
-    --bg-dark: #050505; /* Hitam Pekat */
-    --text-main: #ffffff; /* Putih */
-    --glass-bright: rgba(255, 255, 255, 0.08); /* Panel Kaca */
+    --chroma-1: #b500ff; /* Ungu Terang / Neon Purple */
+    --chroma-2: #4a00e0; /* Ungu Gelap / Deep Violet */
+    --chroma-3: #00d2ff; /* Biru Neon untuk kontras */
+    --chroma-4: #ff007f; /* Sedikit sentuhan Pink */
+    --text-main: #ffffff; 
+    --glass-bright: rgba(15, 5, 30, 0.4); /* Panel kaca dengan hint ungu sangat gelap */
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-    background-color: var(--bg-dark);
+    background-color: #030005; /* Hitam dengan sedikit nuansa ungu pekat */
     color: var(--text-main);
     font-family: 'Poppins', sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
 }
 
-/* 1. Background LIVE Animasi Iridescent/RGB (Sangat Kompleks) */
+/* Background Nebula Ungu Keren yang Lebih Deep */
 .hologram-bg {
     position: fixed;
-    top: -50%; left: -50%; width: 200%; height: 200%;
-    /* Gunakan beberapa radial-gradient yang saling tumpang tindih untuk efek live */
+    top: 0; left: 0; width: 100vw; height: 100vh;
     background: 
-        radial-gradient(circle at 30% 30%, var(--chroma-1), transparent 50%),
-        radial-gradient(circle at 70% 70%, var(--chroma-2), transparent 50%),
-        radial-gradient(circle at 20% 80%, var(--chroma-3), transparent 50%),
-        radial-gradient(circle at 80% 20%, var(--chroma-4), transparent 50%);
-    z-index: -2;
-    filter: blur(100px) opacity(0.3); /* Blur kuat untuk efek halus */
-    animation: hologramShift 15s ease-in-out infinite alternate;
+        radial-gradient(circle at 20% 30%, rgba(181, 0, 255, 0.15), transparent 55%),
+        radial-gradient(circle at 80% 40%, rgba(74, 0, 224, 0.2), transparent 55%),
+        radial-gradient(circle at 50% 80%, rgba(0, 210, 255, 0.1), transparent 50%),
+        linear-gradient(135deg, #030005 0%, #110524 50%, #070114 100%) !important;
+    z-index: -1;
+    animation: nebulaPulse 12s infinite alternate ease-in-out;
 }
 
-@keyframes hologramShift {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    100% { transform: translate(5%, 5%) rotate(5deg); }
+@keyframes nebulaPulse {
+    0% { filter: brightness(1) contrast(1.1); transform: scale(1); }
+    100% { filter: brightness(1.3) contrast(1.2); transform: scale(1.05); }
 }
 
-/* 2. Tata Letak Expert & Typografi */
-.expert-wrapper {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 40px 20px;
-}
-
+/* Tata Letak & Typografi */
+.expert-wrapper { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
 .main-header { text-align: center; margin-bottom: 50px; }
 
-/* Glitch Title Goki */
+/* RYAN MEDIA Glitch Title - Gradasi Ungu-Biru */
 .glitch-title {
     font-family: 'Space Grotesk', sans-serif;
     font-size: 3.5rem;
     font-weight: 700;
     color: white;
     position: relative;
-    background: linear-gradient(90deg, var(--chroma-1), var(--chroma-2), var(--chroma-1));
+    background: linear-gradient(90deg, var(--chroma-3), var(--chroma-1), var(--chroma-3));
     background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-shadow: 0 0 15px rgba(255,255,255,0.5);
+    text-shadow: 0 0 15px rgba(181, 0, 255, 0.4);
     letter-spacing: 2px;
     animation: titleGradient 4s linear infinite;
 }
@@ -68,128 +60,174 @@ body {
     100% { background-position: 200% 50%; }
 }
 
-.status-bar {
-    font-family: 'Space Grotesk';
-    color: #a0a0a0;
-    letter-spacing: 2px;
-    font-size: 0.9rem;
-    margin-top: 5px;
-}
-
+.status-bar { font-family: 'Space Grotesk'; color: #a0a0a0; letter-spacing: 2px; font-size: 0.9rem; margin-top: 5px; }
 .active-status { color: var(--chroma-1); text-shadow: 0 0 5px var(--chroma-1); }
 
-/* 3. Panel Kaca Holografik & RGB Border Goki */
-.dynamic-layout {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 40px;
-    justify-content: center;
-}
+/* Panel Kaca Holografik & RGB Border */
+.dynamic-layout { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; }
 
 .expert-panel {
     background: var(--glass-bright);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
     padding: 30px;
     border-radius: 20px;
     width: 100%;
     max-width: 550px;
     position: relative;
     transition: 0.5s ease;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    border: 1px solid rgba(181, 0, 255, 0.1); /* Border default hint ungu */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.7);
 }
 
-/* RGB Glowing Border saat Hover (Goki Badas) */
 .rgb-border:hover {
     transform: translateY(-8px);
     border: 1px solid transparent;
-    border-image: conic-gradient(from 0deg, var(--chroma-1), var(--chroma-2), var(--chroma-3), var(--chroma-4), var(--chroma-1)) 1;
-    box-shadow: 0 0 40px rgba(0, 210, 255, 0.3);
+    border-image: conic-gradient(from 0deg, var(--chroma-3), var(--chroma-1), var(--chroma-2), var(--chroma-4), var(--chroma-3)) 1;
+    box-shadow: 0 0 40px rgba(181, 0, 255, 0.25); /* Glow ungu saat hover */
 }
 
 .panel-label {
     position: absolute;
     top: -12px; left: 25px;
     background: #000;
-    color: var(--chroma-1);
+    color: var(--chroma-3); /* Teks label biru neon */
     font-family: 'Space Grotesk';
     font-size: 0.85rem;
     padding: 2px 15px;
-    border: 1px solid var(--chroma-1);
+    border: 1px solid var(--chroma-3);
     border-radius: 15px;
     letter-spacing: 1px;
 }
 
-/* 4. Shape Badas Keren (Polygon Miring) - Clip-Path & Masking */
+/* Shape Video Keren (Polygon Miring) */
 .complex-shape-wrapper {
     margin-top: 20px;
-    /* Membuat bentuk Polygon (sudut miring keren) */
     clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
-    background: linear-gradient(135deg, var(--chroma-1), var(--chroma-2));
+    background: linear-gradient(135deg, var(--chroma-3), var(--chroma-1));
     padding: 3px;
     position: relative;
 }
 
 .media-mask {
-    background: var(--bg-dark);
+    background: #030005;
     padding: 5px;
     clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
     height: 300px;
 }
 
-.media-mask video {
-    width: 100%;
-    height: 100%;
-    border-radius: 5px;
-    display: block;
-    object-fit: cover;
-}
+.media-mask video { width: 100%; height: 100%; border-radius: 5px; display: block; object-fit: cover; }
 
-/* 5. Foto "300.jfif" & Audio Goki */
+/* Image Slider & Audio UI */
 .compact-media { text-align: center; margin: 25px 0; }
+.image-slider-container { display: flex; align-items: center; justify-content: center; gap: 20px; margin-bottom: 15px; }
 
 .cyber-circle {
     width: 160px; height: 160px;
     border-radius: 50%;
     object-fit: cover;
-    border: 5px solid white;
-    /* Efek Glow Ring Mewah */
-    box-shadow: 0 0 20px rgba(255,255,255,0.5), 0 0 40px var(--chroma-1);
-    margin-bottom: 15px;
+    border: 3px solid transparent;
+    background-image: linear-gradient(#030005, #030005), linear-gradient(45deg, var(--chroma-3), var(--chroma-1));
+    background-origin: border-box;
+    background-clip: content-box, border-box;
+    box-shadow: 0 0 25px rgba(181, 0, 255, 0.4);
+    transition: all 0.3s ease;
+    margin-bottom: 0 !important; 
+}
+
+.clickable-img { cursor: zoom-in; }
+
+/* Slider Buttons */
+.slider-btn {
+    background: transparent;
+    border: 2px solid var(--chroma-1);
+    color: var(--chroma-1);
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: 0.3s;
+    box-shadow: 0 0 10px rgba(181, 0, 255, 0.2);
+}
+
+.slider-btn:hover { background: var(--chroma-1); color: #fff; box-shadow: 0 0 20px var(--chroma-1); transform: scale(1.1); }
+
+.fade-anim { animation: imagePulse 0.4s ease-in-out; }
+@keyframes imagePulse {
+    0% { opacity: 0.5; transform: scale(0.9); filter: blur(5px); }
+    100% { opacity: 1; transform: scale(1); filter: blur(0); }
 }
 
 .artist-name { font-family: 'Space Grotesk'; font-size: 1.5rem; color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
 .artist-track { color: #a0a0a0; font-size: 0.9rem; }
 
-.custom-audio-wrapper {
-    background: rgba(255,255,255,0.05);
-    padding: 15px;
-    border-radius: 50px;
-    margin: 20px 0;
-}
-
+.custom-audio-wrapper { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 50px; margin: 20px 0; }
 audio { width: 100%; outline: none; }
 
-/* 6. Cyber Badas Button */
+/* Cyber Badas Button */
 .badas-btn {
-    padding: 15px 40px;
-    background: rgba(0,0,0,0.5);
-    border: 2px solid var(--chroma-1);
-    color: white;
-    font-family: 'Space Grotesk';
-    cursor: pointer;
-    border-radius: 50px;
-    transition: 0.4s;
-    text-transform: uppercase;
+    padding: 15px 40px; background: rgba(0,0,0,0.5); border: 2px solid var(--chroma-1); color: white; font-family: 'Space Grotesk'; cursor: pointer; border-radius: 50px; transition: 0.4s; text-transform: uppercase; width: 100%; font-weight: 700; letter-spacing: 1px;
+}
+.badas-btn:hover { background: var(--chroma-1); box-shadow: 0 0 30px var(--chroma-1); color: white; transform: scale(1.05); }
+
+
+/* --- MODAL LIGHTBOX (PREVIEW GAMBAR) --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    padding-top: 50px;
+    left: 0;
+    top: 0;
     width: 100%;
-    font-weight: 700;
-    letter-spacing: 1px;
+    height: 100%;
+    background-color: rgba(3, 0, 5, 0.9); /* Latar gelap ungu pekat */
+    backdrop-filter: blur(10px);
 }
 
-.badas-btn:hover {
-    background: var(--chroma-1);
-    box-shadow: 0 0 30px var(--chroma-1);
-    color: black;
-    transform: scale(1.05);
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 80%;
+    max-height: 80vh;
+    border-radius: 15px;
+    box-shadow: 0 0 50px var(--chroma-1);
+    border: 2px solid var(--chroma-1);
+    animation: zoomIn 0.4s ease;
+    object-fit: contain;
+}
+
+@keyframes zoomIn {
+    from {transform: scale(0.6); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+#caption {
+    margin: auto;
+    display: block;
+    width: 80%;
+    text-align: center;
+    color: var(--chroma-1);
+    font-family: 'Space Grotesk';
+    padding: 15px 0;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: #fff;
+    font-size: 50px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.close-modal:hover,
+.close-modal:focus {
+    color: var(--chroma-3);
+    transform: scale(1.2);
 }

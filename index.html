@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chakra Terminal v4.0 - Abyss Edition</title>
+    <title>Ryan Media v4.0 - Expert Edition</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
 </head>
@@ -12,7 +12,7 @@
 
     <main class="expert-wrapper">
         <header class="main-header">
-            <h1 class="glitch-title" data-text="CHAKRA TERMINAL">CHAKRA TERMINAL</h1>
+            <h1 class="glitch-title" data-text="RYAN MEDIA">RYAN MEDIA</h1>
             <div class="status-bar">IT UMY // STATUS: <span class="active-status">ACTIVE COLLECTION</span></div>
         </header>
 
@@ -34,7 +34,12 @@
                 <div class="panel-label">SECONDARY FREQUENCY & IMAGE</div>
                 
                 <div class="compact-media">
-                    <img src="300.jfif" alt="Holographic Core" class="cyber-circle">
+                    <div class="image-slider-container">
+                        <button class="slider-btn" id="prevImage">◀</button>
+                        <img src="300.jfif" alt="Artist Profile" class="cyber-circle clickable-img" id="sliderImage" title="Klik untuk memperbesar">
+                        <button class="slider-btn" id="nextImage">▶</button>
+                    </div>
+
                     <h3 class="artist-name">Tak Ingin Usai x Bahagia Lagi</h3>
                     <p class="artist-track">FREDD (Official Audio)</p>
                 </div>
@@ -50,6 +55,12 @@
             </section>
         </div>
     </main>
+
+    <div id="imageModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="previewImg">
+        <div id="caption">RYAN MEDIA - Image Preview</div>
+    </div>
 
     <script src="script.js"></script>
 </body>
